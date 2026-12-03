@@ -1,0 +1,85 @@
+@baseUrl = http://localhost:5270
+
+### 1) GET ALL - lista todas as ofertas (esperado: 200 com um array)
+GET {{baseUrl}}/Ofertas/GetAll
+Accept: application/json
+
+### 2) GET SINGLE - busca a oferta 1 (esperado: 200 com o JSON da oferta)
+GET {{baseUrl}}/Ofertas/1
+Accept: application/json
+
+### 3) GET SINGLE inexistente (esperado: 404 com "Oferta não encontrada.")
+GET {{baseUrl}}/Ofertas/9999
+Accept: application/json
+
+### 4) POST - cria uma oferta (esperado: 200 com o Id criado, ex.: 5)
+POST {{baseUrl}}/Ofertas
+Content-Type: application/json
+
+{
+  "titulo": "Pastel de queijo em promoção",
+  "descricao": "Pastel grande de queijo com caldo de cana.",
+  "categoria": "Salgado",
+  "precoOriginal": 15.00,
+  "precoPromocional": 9.90,
+  "quantidade": 25,
+  "janelaInicio": "2026-12-04T10:00:00",
+  "janelaFim": "2026-12-04T16:00:00",
+  "status": "Ativa"
+}
+
+### 5) POST inválido - preço promocional maior que o original (esperado: 400)
+POST {{baseUrl}}/Ofertas
+Content-Type: application/json
+
+{
+  "titulo": "Oferta errada",
+  "descricao": "Teste de validação.",
+  "categoria": "Teste",
+  "precoOriginal": 10.00,
+  "precoPromocional": 20.00,
+  "quantidade": 1,
+  "janelaInicio": "2026-12-04T10:00:00",
+  "janelaFim": "2026-12-04T16:00:00",
+  "status": "Ativa"
+}
+
+### 6) PUT - atualiza a oferta 1 (esperado: 200 com 1 linha afetada)
+PUT {{baseUrl}}/Ofertas
+Content-Type: application/json
+
+{
+  "id": 1,
+  "titulo": "Pizza Margherita em dobro",
+  "descricao": "Duas pizzas margherita pelo preço de uma. Promoção estendida!",
+  "categoria": "Pizza",
+  "precoOriginal": 59.90,
+  "precoPromocional": 29.95,
+  "quantidade": 30,
+  "janelaInicio": "2026-12-01T18:00:00",
+  "janelaFim": "2026-12-01T23:00:00",
+  "status": "Ativa"
+}
+
+### 7) PUT inexistente (esperado: 404 com "Oferta não encontrada.")
+PUT {{baseUrl}}/Ofertas
+Content-Type: application/json
+
+{
+  "id": 9999,
+  "titulo": "Oferta inexistente",
+  "descricao": "Teste.",
+  "categoria": "Teste",
+  "precoOriginal": 10.00,
+  "precoPromocional": 8.00,
+  "quantidade": 1,
+  "janelaInicio": "2026-12-04T10:00:00",
+  "janelaFim": "2026-12-04T16:00:00",
+  "status": "Ativa"
+}
+
+### 8) DELETE - remove a oferta 5 (ajuste o Id se necessário; esperado: 200 com 1)
+DELETE {{baseUrl}}/Ofertas/5
+
+### 9) DELETE inexistente (esperado: 404)
+DELETE {{baseUrl}}/Ofertas/9999

@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Nunca suba arquivos com senha real para o repositório.
+appsettings.Development.json
