@@ -11,7 +11,6 @@ namespace OffFoodApi.Data
         {
         }
 
-        .
         public DbSet<Oferta> TB_OFERTAS { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
